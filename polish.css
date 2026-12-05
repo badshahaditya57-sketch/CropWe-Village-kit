@@ -128,3 +128,59 @@ nav a.on{background:#edf4ee!important;color:var(--cw-green)!important}
 @media(max-width:380px){.cw3-feature-grid{grid-template-columns:1fr!important}.grid.q{grid-template-columns:1fr!important}.cw3-welcome{padding:19px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{body{background:#fff!important;padding:0!important}nav,header{display:none!important}main{width:100%!important;padding:0!important}.card{box-shadow:none!important}}
+
+
+/* CropWe dashboard refinement: spacious desktop workspace and safe mobile layout */
+@media(min-width:1000px){
+  body{padding-bottom:28px!important}
+  main{
+    width:min(calc(100vw - 292px),1340px)!important;
+    max-width:1340px!important;
+    margin-left:calc(250px + max(20px,(100vw - 250px - 1340px)/2))!important;
+    margin-right:auto!important;
+    padding:32px 0 56px!important;
+  }
+  nav{
+    left:22px!important;right:auto!important;top:104px!important;bottom:22px!important;
+    transform:none!important;width:208px!important;height:auto!important;
+    flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+    gap:5px!important;padding:12px!important;border-radius:17px!important;
+    overflow-y:auto!important;overflow-x:hidden!important;
+  }
+  nav:before{
+    content:"WORKSPACE";display:block;padding:8px 10px 12px;
+    color:#87938a;font-size:10px;font-weight:800;letter-spacing:1px;
+  }
+  nav a{
+    flex:0 0 auto!important;min-height:46px!important;flex-direction:row!important;
+    justify-content:flex-start!important;gap:12px!important;padding:10px 12px!important;
+    border-radius:10px!important;font-size:18px!important;
+  }
+  nav a small{font-size:13px!important;font-weight:650!important}
+  nav a.on{background:#eaf2eb!important;box-shadow:inset 3px 0 #185b3a!important}
+  .cw3-dashboard{grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr)!important}
+  .cw3-stat-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .cw3-action-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .cw3-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(min-width:1000px) and (max-width:1250px){
+  main{width:calc(100vw - 270px)!important;margin-left:244px!important}
+  .cw3-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:999px){
+  body{padding-bottom:0!important}
+  main{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+  nav{bottom:max(8px,env(safe-area-inset-bottom))!important}
+}
+@media(max-width:620px){
+  .cw3-welcome{border-radius:17px!important}
+  .cw3-side{padding:17px!important}
+  .cw3-section-head{margin-top:23px!important}
+  .cw3-stat span{font-size:11px!important}
+  nav{z-index:20!important}
+  #toast{bottom:calc(100px + env(safe-area-inset-bottom))!important}
+}
+@media(hover:hover){
+  .card,.stat,.cw3-stat,.cw3-feature{transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease!important}
+  .card:hover,.cw3-stat:hover,.cw3-feature:hover{border-color:#cfddcf!important;box-shadow:0 8px 24px rgba(25,53,34,.075)!important}
+}
