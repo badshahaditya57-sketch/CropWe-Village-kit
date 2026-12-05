@@ -64,7 +64,7 @@ P.playbook = async () => {
   <div class="card"><h3>Quick links</h3><div class="grid q"><a class="btn" href="#/farmers">Farmers</a><a class="btn" href="#/scan">Leaf screening</a><a class="btn" href="#/soil">Soil lab</a><a class="btn" href="#/voice">Voice guidance</a><a class="btn" href="#/kvk">KVK outbox</a><a class="btn" href="#/visits">Visit record</a></div></div>`;
 };
 const cw3MoreBase=P.more;
-P.more=async()=>`<h2>CropWe V3 · Village intelligence</h2><div class="note"><b>V3 preview:</b> extends the offline-first Agri-Sakhi workflow. Weather uses an online forecast with an offline cache; mandi quotes are manually recorded until a verified data integration is available.</div>
+P.more=async()=>`<h2>CropWe · Village intelligence</h2><div class="note"><b>New tools:</b> extends the offline-first Agri-Sakhi workflow. Weather uses an online forecast with an offline cache; mandi quotes are manually recorded until a verified data integration is available.</div>
 <div class="cw3-feature-grid">
 <a class="card cw3-feature" href="#/playbook"><span>🧭</span><b>Field workflow</b><small>Seven-step Agri-Sakhi visit checklist</small></a>
 <a class="card cw3-feature" href="#/weather"><span>🌦️</span><b>Weather intelligence</b><small>Five-day district forecast + cached access</small></a>
@@ -92,7 +92,7 @@ FORMS.cw3market=async(f,fd)=>{
 };
 /* Add the V3 module to the existing dashboard without replacing its proven local data views. */
 const cw3Home=P.home;
-P.home=async()=>await cw3Home()+`<div class="card cw3-home"><h3>CropWe V3 intelligence</h3><p>Continue the village visit with weather context, the Agri-Sakhi checklist and transparent market notes.</p><div class="grid q"><a class="btn" href="#/playbook">Open field workflow</a><a class="btn" href="#/weather">Weather</a><a class="btn" href="#/market">Mandi notebook</a></div></div>`;
+P.home=async()=>await cw3Home()+`<div class="card cw3-home"><h3>CropWe intelligence</h3><p>Continue the village visit with weather context, the Agri-Sakhi checklist and transparent market notes.</p><div class="grid q"><a class="btn" href="#/playbook">Open field workflow</a><a class="btn" href="#/weather">Weather</a><a class="btn" href="#/market">Mandi notebook</a></div></div>`;
 
 P.home=async()=>{
  const [fs,vs,sc,so,cs]=await Promise.all(['farmers','visits','scans','soil','cases'].map(all));
