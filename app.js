@@ -326,7 +326,7 @@ const FORMS = {
 };
 
 /* ---------- Router ---------- */
-const NAV = [['home', '🏠', 'Home'], ['farmers', '👩‍🌾', 'Farmers'], ['scan', '🌿', 'Screen'], ['soil', '🧪', 'Soil'], ['more', '☰', 'More']];
+const NAV = [['home', '⌂', 'Dashboard'], ['farmers', '♙', 'Farmers'], ['visits', '▦', 'Field visits'], ['scan', '❧', 'Crop scan'], ['soil', '⚗', 'Soil test'], ['kvk', '▤', 'KVK cases'], ['more', '⋯', 'More']];
 async function render() {
   const [r, ...a] = (location.hash.slice(2) || (localStorage.in ? 'home' : 'welcome')).split('/'); const pg = P[r] || P.home;
   if (r !== 'welcome' && !localStorage.in) { location.hash = '#/welcome'; return; }

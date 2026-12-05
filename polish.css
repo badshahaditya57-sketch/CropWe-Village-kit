@@ -184,3 +184,106 @@ nav a.on{background:#edf4ee!important;color:var(--cw-green)!important}
   .card,.stat,.cw3-stat,.cw3-feature{transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease!important}
   .card:hover,.cw3-stat:hover,.cw3-feature:hover{border-color:#cfddcf!important;box-shadow:0 8px 24px rgba(25,53,34,.075)!important}
 }
+
+/* Approved Premium AgriTech dashboard */
+:root{--cw-bg:#eef1e4;--cw-surface:#fffdf5;--cw-ink:#192d20;--cw-muted:#687568;--cw-green:#124a2e;--cw-green-2:#237044;--cw-line:#dce4d4;--cw-gold:#e6b83f}
+html,body{background:#eef1e4!important}
+@media(min-width:1000px){
+ body{padding-bottom:24px!important}
+ header{margin-left:238px!important;padding:10px 30px!important;min-height:66px!important;background:#f9f8ef!important}
+ header b{color:#174d31!important}
+ main{width:calc(100vw - 286px)!important;max-width:1500px!important;margin:0 24px 0 262px!important;padding:25px 0 48px!important}
+ nav{left:15px!important;top:0!important;bottom:0!important;width:208px!important;transform:none!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:7px!important;padding:22px 13px!important;border:0!important;border-radius:0!important;background:linear-gradient(180deg,#0d4329,#155b36 75%,#0b3b25)!important;box-shadow:8px 0 28px rgba(19,54,32,.13)!important;overflow-y:auto!important}
+ nav:before{content:"CropWe";display:block;color:#fff;font-size:24px;font-weight:850;letter-spacing:-.8px;padding:8px 12px 28px 48px;background:url("icon.svg") left 7px top 4px/34px 34px no-repeat}
+ nav:after{content:"Together for a\A prosperous Bihar";white-space:pre-wrap;display:block;margin-top:auto;padding:18px 14px;border:1px solid #ffffff25;border-radius:14px;color:#dbe9d9;font-size:12px;line-height:1.6;background:linear-gradient(145deg,#ffffff12,#ffffff04)}
+ nav a{flex:0 0 auto!important;min-height:47px!important;flex-direction:row!important;justify-content:flex-start!important;gap:13px!important;padding:10px 12px!important;border-radius:10px!important;color:#e5efe6!important;font-size:19px!important}
+ nav a small{font-size:13px!important;font-weight:650!important;color:inherit!important}
+ nav a.on{background:#a7d76a!important;color:#143c26!important;box-shadow:none!important}
+ nav a.on small{color:#143c26!important}
+}
+.cw3-topline{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:2px 0 17px}
+.cw3-eyebrow{font-size:10px;font-weight:850;letter-spacing:1.1px;color:#64806a}
+.cw3-page-title{font-size:27px!important;margin:3px 0!important;letter-spacing:-.8px!important}
+.cw3-subtitle{font-size:12px;color:#788477;margin:2px 0}
+.cw3-location{display:inline-flex;align-items:center;padding:8px 13px;border-radius:99px;background:#e0ead6;color:#315d38;font-size:12px;font-weight:750}
+.cw3-premium-hero{grid-template-columns:minmax(0,1.7fr) minmax(270px,.78fr)!important;gap:13px!important;margin:0 0 16px!important}
+.cw3-photo-hero{position:relative;overflow:hidden;min-height:224px!important;padding:28px!important;background:#164d31 url("cropwe-fields.svg") center/cover no-repeat!important;border-radius:19px!important;box-shadow:0 9px 25px #174b3220!important}
+.cw3-photo-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,54,33,.95),rgba(15,72,42,.72) 57%,rgba(15,72,42,.05));pointer-events:none}
+.cw3-photo-hero>*{position:relative;z-index:1}
+.cw3-hero-kicker{font-size:10px;letter-spacing:1.25px;font-weight:850;color:#d6e9bd}
+.cw3-photo-hero h1{color:#fff!important;font-size:clamp(27px,3vw,36px)!important;margin:11px 0 8px!important;letter-spacing:-.9px!important}
+.cw3-photo-hero h1 span{color:#f3cb57}
+.cw3-photo-hero p{max-width:470px;color:#edf5e8!important;font-size:14px!important}
+.cw3-photo-hero .btn{background:#efc64d!important;color:#183e27!important;border-color:#efc64d!important;border-radius:999px!important;padding:12px 19px!important}
+.cw3-weather-panel{display:flex;flex-direction:column;justify-content:center;padding:20px 21px!important;background:linear-gradient(145deg,#fffef8,#f0f3df)!important;border:1px solid #dce5d4!important;border-radius:19px!important;box-shadow:var(--cw-shadow)!important}
+.cw3-weather-head{display:flex;align-items:center;gap:12px}
+.cw3-weather-icon{display:grid;place-items:center;width:53px;height:53px;border-radius:15px;background:#fff0c2;color:#bd861e;font-size:30px}
+.cw3-weather-head div{display:flex;flex-direction:column;gap:3px}
+.cw3-weather-head small{font-size:9px;font-weight:850;letter-spacing:.8px}
+.cw3-weather-head b{font-size:14px;color:#253b2b}
+.cw3-weather-head span{font-size:11px;color:#748071}
+.cw3-temp{font-size:42px;line-height:1.1;font-weight:850;letter-spacing:-2px;color:#183f2b;margin:12px 0 7px}
+.cw3-temp small{font-size:17px;letter-spacing:0}
+.cw3-weather-meta{display:flex;gap:16px;font-size:11px;color:#728071}
+.cw3-weather-meta b{color:#315c3a}
+.cw3-data-note,.cw3-weather-empty{font-size:10px!important;color:#849080!important;margin:9px 0!important}
+.cw3-weather-link{display:flex;justify-content:space-between;border-top:1px solid #dce5d4;padding-top:10px;margin-top:auto;font-size:11px;font-weight:800;text-decoration:none}
+.cw3-premium-stats{gap:11px!important;margin:14px 0 24px!important}
+.cw3-premium-stats .cw3-stat{position:relative;display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:10px;min-height:90px!important;padding:14px!important;background:linear-gradient(145deg,#fffef8,#f5f5e9)!important;border-radius:16px!important}
+.cw3-stat-icon{grid-row:1/3;display:grid;place-items:center;width:37px;height:37px;border-radius:12px;background:#e6f0dc;color:#28703e;font-size:21px;font-weight:800}
+.cw3-premium-stats .cw3-stat b{font-size:27px!important;color:#172d20!important;margin:0!important}
+.cw3-premium-stats .cw3-stat small{font-size:11px!important;font-weight:700;color:#667568}
+.cw3-section-head{display:flex!important;justify-content:space-between!important;align-items:center!important;margin:24px 0 12px!important}
+.cw3-section-head h2{font-size:19px!important;color:#203629!important}
+.cw3-section-hint{font-size:9px;font-weight:850;letter-spacing:.8px;color:#879183}
+.cw3-premium-actions{gap:10px!important}
+.cw3-premium-actions .cw3-action{display:flex!important;align-items:center!important;gap:10px!important;min-height:78px!important;padding:12px!important;background:linear-gradient(145deg,#fffef8,#f3f5e8)!important;border:1px solid #dce4d3!important;border-radius:15px!important}
+.cw3-premium-actions .cw3-action i{display:grid;place-items:center;font-style:normal;font-size:22px!important}
+.cw3-premium-actions .cw3-action span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cw3-premium-actions .cw3-action b{font-size:12px}
+.cw3-premium-actions .cw3-action small{font-size:10px!important;font-weight:500}
+.cw3-premium-actions .cw3-action em{margin-left:auto;font-style:normal;color:#2d7041}
+.cw3-premium-actions .cw3-action-primary{background:linear-gradient(120deg,#155333,#1f6a3e)!important;color:#fff!important;border-color:#155333!important}
+.cw3-premium-actions .cw3-action-primary b,.cw3-premium-actions .cw3-action-primary small,.cw3-premium-actions .cw3-action-primary em{color:#fff!important}
+.cw3-premium-actions .cw3-action-primary i{background:#ffffff1d!important;color:#fff!important}
+.cw3-lower-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);gap:17px;align-items:stretch;margin-top:3px}
+.cw3-photo-features{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+.cw3-photo-features .cw3-feature{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:188px!important;padding:16px!important;overflow:hidden;border:1px solid #d7e2d0!important;border-radius:16px!important;background:#dfe9d2!important}
+.cw3-photo-features .cw3-feature:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,55,32,.02) 0%,rgba(13,52,31,.12) 34%,rgba(11,48,29,.92) 100%)}
+.cw3-photo-features .cw3-feature>*{position:relative;z-index:1;color:#fff!important}
+.cw3-photo-features .cw3-feature>span{display:grid;place-items:center;width:37px;height:37px;border-radius:11px;background:#f6f4df!important;color:#24613a!important;font-size:20px}
+.cw3-photo-features .cw3-feature b{font-size:14px!important}
+.cw3-photo-features .cw3-feature small{font-size:10px!important;color:#f0f4e9!important}
+.cw3-photo-features .cw3-feature em{font-style:normal;font-size:10px;font-weight:800;color:#f3d16a!important;margin-top:5px}
+.cw3-feature-weather{background:linear-gradient(145deg,#8eb4a3,#377b50)!important}
+.cw3-feature-market{background:linear-gradient(145deg,#b89b69,#785a36)!important}
+.cw3-feature-workflow{background:linear-gradient(145deg,#91a96e,#275e3c)!important}
+.cw3-activity-panel{padding:4px 17px 14px;background:#fffdf5;border:1px solid #dce4d4;border-radius:17px;box-shadow:var(--cw-shadow)}
+.cw3-activity-item{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid #edf0e8;text-decoration:none;color:#273d2e}
+.cw3-activity-item:last-child{border:0}
+.cw3-activity-item>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e7f0df;color:#21623a;font-size:17px}
+.cw3-activity-item div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cw3-activity-item b{font-size:11px}
+.cw3-activity-item small{font-size:10px!important}
+.cw3-activity-item em{margin-left:auto;font-style:normal;color:#5b825c}
+.cw3-empty-activity{font-size:11px;color:#798678;padding:14px 0}
+.cw3-footer-line{display:flex;align-items:center;justify-content:center;gap:13px;margin:28px 0 4px;color:#315a39;font-size:12px;font-weight:800;font-style:italic}
+.cw3-footer-line span{color:#c99a3a}
+@media(max-width:999px){
+ .cw3-lower-grid{grid-template-columns:1fr}
+ .cw3-photo-features{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:620px){
+ .cw3-topline{align-items:flex-start;flex-direction:column}
+ .cw3-location{align-self:flex-start}
+ .cw3-premium-hero{grid-template-columns:1fr!important}
+ .cw3-photo-hero{min-height:240px!important;padding:22px!important;background-position:58% center!important}
+ .cw3-weather-panel{min-height:190px}
+ .cw3-premium-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .cw3-premium-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .cw3-premium-actions .cw3-action{align-items:flex-start!important;flex-wrap:wrap}
+ .cw3-lower-grid{grid-template-columns:1fr}
+ .cw3-photo-features{grid-template-columns:1fr!important}
+ .cw3-photo-features .cw3-feature{min-height:145px!important}
+ .cw3-section-hint{display:none}
+}
