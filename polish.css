@@ -357,3 +357,51 @@ html,body{background:#eef1e4!important}
   .cw3-premium-stats .cw3-stat{grid-template-columns:36px 1fr!important;column-gap:9px!important}
   .cw3-stat-icon{width:35px!important;height:35px!important}
 }
+
+/* Village intelligence: unmistakably distinct visual identities */
+.cw3-photo-features .cw3-feature{min-height:204px!important;padding:18px!important;gap:7px!important}
+.cw3-photo-features .cw3-feature:before{background:linear-gradient(180deg,rgba(10,38,25,.02) 0%,rgba(10,38,25,.08) 30%,rgba(8,39,25,.92) 100%)!important}
+.cw3-feature-weather{background:
+ radial-gradient(circle at 78% 24%,#f6d879 0 8%,transparent 8.5%),
+ repeating-linear-gradient(0deg,transparent 0 25px,#ffffff15 26px 27px),
+ linear-gradient(135deg,#b7d7c1 0%,#70a98b 48%,#2f7353 100%)!important}
+.cw3-feature-market{background:
+ repeating-linear-gradient(90deg,transparent 0 35px,#ffffff13 36px 37px),
+ repeating-linear-gradient(0deg,transparent 0 35px,#ffffff13 36px 37px),
+ linear-gradient(135deg,#e5c58e 0%,#bd8c53 48%,#765036 100%)!important}
+.cw3-feature-workflow{background:
+ radial-gradient(ellipse at 78% 22%,#d8e7ad 0 10%,transparent 10.5%),
+ radial-gradient(ellipse at 66% 45%,#b8d08d 0 14%,transparent 14.5%),
+ linear-gradient(135deg,#b8c995 0%,#779568 48%,#315f43 100%)!important}
+.cw3-photo-features .cw3-feature>span{width:43px!important;height:43px!important;background:#fffdf0!important;color:#244e34!important;border:1px solid #ffffff9c!important}
+.cw3-photo-features .cw3-feature b{font-size:15px!important}
+.cw3-photo-features .cw3-feature small{max-width:260px!important;color:#f5f6eb!important;font-size:11px!important}
+.cw3-photo-features .cw3-feature em{margin-top:5px!important;color:#f6d77d!important}
+.cw3-photo-features .cw3-feature:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(25,60,37,.16)!important;transition:transform .18s ease,box-shadow .18s ease}
+.cw3-activity-item{position:relative;border-radius:10px;padding:12px 8px!important;transition:background .16s ease}
+.cw3-activity-item:hover{background:#f0f4e9}
+.cw3-activity-item>span{display:grid;place-items:center}
+.cw3-activity-crop>span{background:#edf4dc!important;color:#4c7939!important;border-color:#dce9c9!important}
+.cw3-activity-visit>span{background:#e7f0ed!important;color:#39715d!important;border-color:#d6e6df!important}
+.cw3-activity-soil>span{background:#f4ecdc!important;color:#9b7439!important;border-color:#eadfc7!important}
+.cw3-activity-kvk>span{background:#e9edf4!important;color:#536d8b!important;border-color:#dce3ed!important}
+.cw3-activity-item>div{gap:4px!important}
+.cw3-activity-item b{font-size:12px!important;color:#253c2d!important}
+.cw3-activity-item small{font-size:11px!important;color:#758173!important}
+.cw3-activity-item em{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#edf3e8;color:#3a7047!important;font-size:12px!important}
+.cw3-activity-panel .cw3-section-head{padding:5px 0 8px;border-bottom:1px solid #e6ebdf}
+.cw3-activity-panel .cw3-section-head a{font-size:11px!important;font-weight:750}
+.cw3-activity-panel .cw3-empty-activity{padding:22px 8px!important;line-height:1.6}
+.cw3-weather-panel{position:relative;overflow:hidden}
+.cw3-weather-panel:after{content:"";position:absolute;right:-45px;top:-62px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,#e9e4bb80 0 35%,transparent 68%);pointer-events:none}
+.cw3-weather-head,.cw3-temp,.cw3-weather-meta,.cw3-data-note,.cw3-weather-empty,.cw3-weather-link{position:relative;z-index:1}
+.cw3-weather-icon{background:linear-gradient(145deg,#fff2c8,#f8e4a2)!important;color:#b78524!important}
+.cw3-data-note{font-size:10px!important;line-height:1.5!important}
+.cw3-weather-link{color:#245b37!important}
+.cw3-weather-link:hover{text-decoration:underline}
+.cw3-demo-banner{font-size:11px!important;line-height:1.55!important}
+@media(max-width:620px){
+ .cw3-photo-features .cw3-feature{min-height:166px!important}
+ .cw3-activity-item{padding:11px 5px!important}
+}
+@media(prefers-reduced-motion:reduce){.cw3-photo-features .cw3-feature,.cw3-activity-item{transition:none!important}}
