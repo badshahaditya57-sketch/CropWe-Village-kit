@@ -1,10 +1,9 @@
-# CropWe Village Kit – MVP V2 (offline PWA)
+# CropWe Village Kit – V3 (offline-first village service PWA)
 
 Dependency-free installable PWA (plain JavaScript, IndexedDB, Service Worker). No build step, no cloud, no paid API.
 It is **not** React/TypeScript/Vite: the build sandbox had no network, so a Vite toolchain could not be installed or verified.
 
-Code layout: `app.js` = V1 core (database, farmers, soil card, visits, router); `v2.js` = V2 layer that overrides selected screens/actions
-(dashboard, screening, BLE, voice, KVK, reports, guided demo) and `v2.css` = styling. `firmware/` = ESP32 project. `tests/e2e_test.py` = browser tests.
+Code layout: `app.js` = core local data model and routes; `v2.js` = screening, BLE, voice, KVK, reports and guided demo; `v3.js` = Agri-Sakhi checklist, district weather and mandi notebook; `v2.css` / `v3.css` = styling. `firmware/` = ESP32 project. `tests/e2e_test.py` = existing V2 browser tests (the new V3 screens still need dedicated automated coverage).
 
 ## Run
 ```
@@ -57,3 +56,15 @@ Keys: `<crop>-<condition-slug>` (e.g. `maize-turcicum-leaf-blight`) or `leaf`, `
 
 ## Backend sync
 Settings → *Sync endpoint* (https:// or http://localhost). Queued cases are POSTed as JSON; a 2xx marks the case Transmitted (with time and endpoint). Failures keep it queued and record the error.
+
+
+## V3 additions
+- **Agri-Sakhi field workflow:** seven-step checklist stored locally in the browser.
+- **Bihar weather intelligence:** five-day district forecast from Open-Meteo for the supported district list; the latest successful forecast is cached on this device. Weather requires internet to refresh and can become stale. Advice is general operational context, not a crop-specific recommendation.
+- **Mandi notebook:** manually record crop, market, district, quote, date and source. Every quote is explicitly marked user-recorded / unverified. There is no live or verified mandi-price integration. Check AGMARKNET independently before making a sale decision.
+- **Offline shell:** service-worker cache is versioned as V3 and includes the V3 JavaScript and CSS files. Weather refresh still needs connectivity.
+
+## Important implementation boundaries
+V3 does **not** add a trained crop-disease model, a cloud database, user authentication, a live mandi feed, or real KVK integration. Leaf results remain demo placeholders until a trained model is supplied and independently validated. The ESP32 firmware still defaults to `SIMULATE 1`; physical probe operation requires wiring, calibration, setting `SIMULATE 0`, compiling and testing on the target board. Dialect text and speech remain draft / device TTS until native-speaker and KVK review plus verified recordings. The checklist records completion on one device; it is not proof of a KVK-supervised visit.
+
+The V3 additions are source-integrated but still require a deployed-browser smoke test, dedicated V3 tests, and real field/hardware validation before the deck can describe them as pilot-validated.
