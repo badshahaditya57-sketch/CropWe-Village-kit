@@ -92,4 +92,4 @@ FORMS.cw3market=async(f,fd)=>{
 };
 /* Add the V3 module to the existing dashboard without replacing its proven local data views. */
 const cw3Home=P.home;
-P.home=async()=>cw3Home()+`<div class="card cw3-home"><h3>CropWe V3 intelligence</h3><p>Continue the village visit with weather context, the Agri-Sakhi checklist and transparent market notes.</p><div class="grid q"><a class="btn" href="#/playbook">Open field workflow</a><a class="btn" href="#/weather">Weather</a><a class="btn" href="#/market">Mandi notebook</a></div></div>`;
+P.home=async()=>await cw3Home()+`<div class="card cw3-home"><h3>CropWe V3 intelligence</h3><p>Continue the village visit with weather context, the Agri-Sakhi checklist and transparent market notes.</p><div class="grid q"><a class="btn" href="#/playbook">Open field workflow</a><a class="btn" href="#/weather">Weather</a><a class="btn" href="#/market">Mandi notebook</a></div></div>`;
