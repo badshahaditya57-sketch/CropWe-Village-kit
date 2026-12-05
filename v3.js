@@ -144,7 +144,7 @@ P.home=async()=>{
    </div>
   </section>
   <aside class="cw3-activity-panel"><div class="cw3-section-head"><h2>Recent activity</h2><a href="#/reports">View reports →</a></div>
-   ${activity.length?activity.map(x=>`<a class="cw3-activity-item" href="${x.href}"><span>${x.icon}</span><div><b>${cw3Esc(x.kind)}</b><small>${cw3Esc(x.detail)}</small></div><em>→</em></a>`).join(''):'<p class="cw3-empty-activity">Your saved field visits, crop screenings and soil records will appear here.</p>'}
+   ${activity.length?activity.map(x=>`<a class="cw3-activity-item cw3-activity-${x.kind==='Crop screening'?'crop':x.kind==='Field visit'?'visit':x.kind==='Soil test'?'soil':'kvk'}" href="${x.href}"><span>${x.icon}</span><div><b>${cw3Esc(x.kind)}</b><small>${cw3Esc(x.detail)}</small></div><em>→</em></a>`).join(''):'<p class="cw3-empty-activity">Your saved field visits, crop screenings and soil records will appear here.</p>'}
   </aside>
  </div>
  <div class="cw3-footer-line"><span>✦</span> Healthy fields. Prosperous farmers. <span>✦</span></div>`;
