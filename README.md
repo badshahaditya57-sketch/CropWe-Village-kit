@@ -1,4 +1,4 @@
-# CropWe Village Kit – V3 (offline-first village service PWA)
+# CropWe Village Kit – (offline-first village service PWA)
 
 Dependency-free installable PWA (plain JavaScript, IndexedDB, Service Worker). No build step, no cloud, no paid API.
 It is **not** React/TypeScript/Vite: the build sandbox had no network, so a Vite toolchain could not be installed or verified.
