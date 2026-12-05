@@ -96,12 +96,57 @@ P.home=async()=>await cw3Home()+`<div class="card cw3-home"><h3>CropWe intellige
 
 P.home=async()=>{
  const [fs,vs,sc,so,cs]=await Promise.all(['farmers','visits','scans','soil','cases'].map(all));
- const tests=so.filter(s=>s.src==='sensor'||s.src==='simulated'),pending=cs.filter(c=>c.status!=='Resolved').length,earn=vs.reduce((a,v)=>a+fee(v.acres||0).sakhi,0);
+ const tests=so.filter(s=>s.src==='sensor'||s.src==='simulated');
+ const pending=cs.filter(c=>c.status!=='Resolved').length;
+ const earn=vs.reduce((a,v)=>a+fee(v.acres||0).sakhi,0);
  const today=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
- const stats=[[fs.length,'Farmers','👩🏽‍🌾'],[vs.length,'Field visits','🚜'],[sc.length,'Crop screenings','🌿'],[tests.length,'Soil tests','🧪'],[pending,'KVK cases pending','📨']];
- return `${demoBanner([...fs,...sc])}<div class="cw3-dashboard"><section class="card cw3-welcome"><h1>Namaste, Agri-Sakhi</h1><p>Your village field-service workspace. Record visits, check crop concerns and connect farmers with trusted local support.</p><a class="btn" href="#/playbook">Start a field visit →</a><div class="cw3-date">${today} · ${navigator.onLine?'Online':'Offline mode'}</div></section><aside class="cw3-side"><strong>Today at a glance</strong><h3 style="font-size:25px;margin:8px 0">₹${earn.toLocaleString('en-IN')}</h3><span>Indicative Agri-Sakhi earnings at proposed ₹25/acre</span><div style="margin-top:14px"><span class="cw3-pill">${pending} KVK case(s) need attention</span></div></aside></div>
- <div class="cw3-stat-grid">${stats.map(s=>`<div class="cw3-stat"><b>${s[0]}</b><span>${s[2]} &nbsp;${s[1]}</span></div>`).join('')}</div>
- <div class="cw3-section-head"><h2>Quick actions</h2></div><div class="cw3-action-grid"><a class="cw3-action" href="#/reg"><i>＋</i><span>Register farmer</span></a><a class="cw3-action" href="#/scan"><i>📷</i><span>Screen a crop</span></a><a class="cw3-action" href="#/soil"><i>🧪</i><span>Soil check</span></a><a class="cw3-action" href="#/farmers"><i>📒</i><span>Farmer records</span></a></div>
- <div class="cw3-section-head"><h2>Village intelligence</h2><a href="#/more">View all →</a></div><div class="cw3-feature-grid"><a class="card cw3-feature" href="#/playbook"><span>🧭</span><b>Agri-Sakhi workflow</b><small>Seven guided steps for a consistent field visit</small></a><a class="card cw3-feature" href="#/weather"><span>🌦️</span><b>Weather outlook</b><small>Five-day district forecast with cached access</small></a><a class="card cw3-feature" href="#/market"><span>₹</span><b>Mandi notebook</b><small>Keep source-labelled market quotes on this device</small></a></div><div class="card"><h3>Recent field activity</h3><p class="empty">Open Farmer records, Crop screenings or Reports to review saved activity.</p></div>`;
+ const district=cw3District(), cached=cw3Weather();
+ const weather=cached&&cached.district===district?cached.data:null;
+ const forecast=weather?.daily?.time?.length?{
+   date:weather.daily.time[0],
+   max:weather.daily.temperature_2m_max?.[0],
+   rain:weather.daily.precipitation_probability_max?.[0],
+   wind:weather.daily.wind_speed_10m_max?.[0],
+   saved:cached.savedAt
+ }:null;
+ const activity=[
+  ...vs.map(x=>({kind:'Field visit',detail:x.date||'Visit saved',time:x.ts||0,href:'#/visits',icon:'▦'})),
+  ...sc.map(x=>({kind:'Crop screening',detail:x.crop||'Crop record',time:x.ts||0,href:'#/scan',icon:'❧'})),
+  ...so.map(x=>({kind:'Soil test',detail:x.date||'Soil record',time:x.ts||0,href:'#/soil',icon:'⚗'})),
+  ...cs.map(x=>({kind:'KVK case',detail:x.status||'Case recorded',time:x.ts||0,href:'#/kvk',icon:'▤'}))
+ ].sort((a,b)=>b.time-a.time).slice(0,4);
+ const stats=[[fs.length,'Farmers','♙'],[vs.length,'Field visits','▦'],[sc.length,'Crop scans','❧'],[tests.length,'Soil tests','⚗'],[pending,'KVK cases','▤']];
+ return `${demoBanner([...fs,...sc])}
+ <div class="cw3-topline"><div><span class="cw3-eyebrow">BIHAR · VILLAGE AGRICULTURE WORKSPACE</span><h1 class="cw3-page-title">Dashboard</h1><p class="cw3-subtitle">${today} · Your field operations at a glance</p></div><span class="cw3-location">⌖ &nbsp;${cw3Esc(district)}, Bihar</span></div>
+ <div class="cw3-dashboard cw3-premium-hero">
+  <section class="cw3-welcome cw3-photo-hero"><span class="cw3-hero-kicker">CROPWE FIELD NETWORK</span><h1>Namaste, Agri-Sakhi <span>✦</span></h1><p>Support farmers with timely field visits, crop observations and trusted local guidance.</p><a class="btn" href="#/playbook">Start a field visit <b>→</b></a><div class="cw3-date">${today} · ${navigator.onLine?'Connected':'Offline mode'}</div></section>
+  <aside class="cw3-weather-panel">
+   <div class="cw3-weather-head"><span class="cw3-weather-icon">☀</span><div><small>LOCAL WEATHER</small><b>${cw3Esc(district)}, Bihar</b><span>${forecast?'Latest cached forecast':'Forecast not loaded'}</span></div></div>
+   ${forecast?`<div class="cw3-temp">${forecast.max==null?'—':Math.round(forecast.max)+'°'}<small>C</small></div><div class="cw3-weather-meta"><span>Rain chance <b>${forecast.rain??'—'}%</b></span><span>Wind <b>${forecast.wind==null?'—':Math.round(forecast.wind)+' km/h'}</b></span></div><p class="cw3-data-note">Forecast saved ${new Date(forecast.saved).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}. May be stale.</p>`: `<p class="cw3-weather-empty">Get a five-day forecast for your district. Weather data is supplied by Open-Meteo when refreshed.</p>`}
+   <a href="#/weather" class="cw3-weather-link">View weather outlook <b>→</b></a>
+  </aside>
+ </div>
+ <div class="cw3-stat-grid cw3-premium-stats">${stats.map(s=>`<div class="cw3-stat"><span class="cw3-stat-icon">${s[2]}</span><b>${s[0]}</b><small>${s[1]}</small></div>`).join('')}</div>
+ <div class="cw3-section-head"><h2>Quick actions</h2><span class="cw3-section-hint">COMMON FIELD TASKS</span></div>
+ <div class="cw3-action-grid cw3-premium-actions">
+  <a class="cw3-action cw3-action-primary" href="#/reg"><i>＋</i><span><b>Register farmer</b><small>Add a farmer profile</small></span><em>→</em></a>
+  <a class="cw3-action" href="#/scan"><i>❧</i><span><b>Screen a crop</b><small>Record a crop concern</small></span><em>→</em></a>
+  <a class="cw3-action" href="#/soil"><i>⚗</i><span><b>Soil check</b><small>Record soil test results</small></span><em>→</em></a>
+  <a class="cw3-action" href="#/farmers"><i>▤</i><span><b>Farmer records</b><small>Review saved profiles</small></span><em>→</em></a>
+ </div>
+ <div class="cw3-lower-grid">
+  <section>
+   <div class="cw3-section-head"><h2>Village intelligence</h2><a href="#/more">Explore tools →</a></div>
+   <div class="cw3-feature-grid cw3-photo-features">
+    <a class="cw3-feature cw3-feature-weather" href="#/weather"><span>☀</span><b>Weather outlook</b><small>Five-day district forecast and field alerts</small><em>View forecast →</em></a>
+    <a class="cw3-feature cw3-feature-market" href="#/market"><span>₹</span><b>Mandi notebook</b><small>Record local market quotes with source and date</small><em>View prices →</em></a>
+    <a class="cw3-feature cw3-feature-workflow" href="#/playbook"><span>✦</span><b>Agri-Sakhi workflow</b><small>Seven guided steps for a consistent field visit</small><em>Open checklist →</em></a>
+   </div>
+  </section>
+  <aside class="cw3-activity-panel"><div class="cw3-section-head"><h2>Recent activity</h2><a href="#/reports">View reports →</a></div>
+   ${activity.length?activity.map(x=>`<a class="cw3-activity-item" href="${x.href}"><span>${x.icon}</span><div><b>${cw3Esc(x.kind)}</b><small>${cw3Esc(x.detail)}</small></div><em>→</em></a>`).join(''):'<p class="cw3-empty-activity">Your saved field visits, crop screenings and soil records will appear here.</p>'}
+  </aside>
+ </div>
+ <div class="cw3-footer-line"><span>✦</span> Healthy fields. Prosperous farmers. <span>✦</span></div>`;
 };
 P.more=async()=>`<h2>Village tools</h2><p class="cw3-page-intro">Everything the Agri-Sakhi needs to support a farmer visit, from soil records to expert escalation.</p><div class="cw3-feature-grid"><a class="card cw3-feature" href="#/playbook"><span>🧭</span><b>Field workflow</b><small>Seven-step Agri-Sakhi visit checklist</small></a><a class="card cw3-feature" href="#/weather"><span>🌦️</span><b>Weather intelligence</b><small>Five-day Bihar district forecast</small></a><a class="card cw3-feature" href="#/market"><span>₹</span><b>Mandi notebook</b><small>Record local prices with source and date</small></a><a class="card cw3-feature" href="#/card"><span>🌱</span><b>Soil Health Card</b><small>Review farmer soil health records</small></a><a class="card cw3-feature" href="#/voice"><span>🔊</span><b>Voice guidance</b><small>Local-language draft guidance</small></a><a class="card cw3-feature" href="#/kvk"><span>🏥</span><b>KVK escalations</b><small>Review cases in the local outbox</small></a><a class="card cw3-feature" href="#/visits"><span>🚜</span><b>Field visits</b><small>Review saved farmer visits</small></a><a class="card cw3-feature" href="#/reports"><span>📊</span><b>Reports & impact</b><small>View locally recorded activity</small></a><a class="card cw3-feature" href="#/settings"><span>⚙️</span><b>Settings & calibration</b><small>Configure device and probe settings</small></a></div>`;
