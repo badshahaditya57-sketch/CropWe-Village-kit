@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" role="img" aria-label="Green paddy fields in rural Bihar at sunrise">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f4d89a"/><stop offset=".52" stop-color="#f4e7c6"/><stop offset="1" stop-color="#d5e5b7"/></linearGradient>
+ <linearGradient id="field" x2="0" y2="1"><stop stop-color="#91b85c"/><stop offset="1" stop-color="#1b653c"/></linearGradient>
+ <linearGradient id="shade"><stop stop-color="#123f2c" stop-opacity=".96"/><stop offset=".62" stop-color="#174c32" stop-opacity=".78"/><stop offset="1" stop-color="#174c32" stop-opacity=".06"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fff9d7"/><stop offset="1" stop-color="#f2c46b" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="520" fill="url(#sky)"/>
+<circle cx="1040" cy="135" r="160" fill="url(#sun)"/><circle cx="1040" cy="135" r="54" fill="#fff1bd" opacity=".75"/>
+<path d="M0 265 Q180 185 360 245 T720 230 T1080 250 T1600 205 V520 H0Z" fill="#8da969"/>
+<path d="M0 310 Q240 220 470 300 T900 280 T1300 270 T1600 290 V520 H0Z" fill="#4f874b"/>
+<path d="M0 355 Q220 290 450 360 T900 330 T1300 345 T1600 315 V520 H0Z" fill="url(#field)"/>
+<g fill="#245f37" opacity=".9"><path d="M0 290q40-100 85 0q35-130 78 0q40-80 76 0v65H0z"/><path d="M1240 285q30-90 66 0q40-120 80 0q35-75 68 0v58h-214z"/></g>
+<g stroke="#c1d88a" stroke-width="5" opacity=".62" fill="none"><path d="M0 415Q340 340 690 405T1600 380"/><path d="M0 454Q340 380 690 445T1600 420"/><path d="M0 492Q340 420 690 485T1600 460"/></g>
+<g fill="#174a30"><path d="M1320 350q-18-62 10-98q29 39 15 98z"/><path d="M1355 350q-7-82 38-112q20 64-12 112z"/><path d="M1390 350q14-60 62-75q-1 56-42 83z"/><path d="M1362 352v95" stroke="#174a30" stroke-width="10"/></g>
+<g transform="translate(1190 170)">
+ <path d="M56 74q-3-39 27-48q31 10 25 48l-4 64H58z" fill="#1e6747"/>
+ <path d="M70 27q-3-34 28-38q35 7 31 43q-20 20-59-5z" fill="#244b32"/>
+ <path d="M76 34q18-24 42-8l-4 35-34 1z" fill="#d5a35e"/>
+ <path d="M64 76q-35 42-26 104l18 5 30-89zM103 82q42 24 46 76l-18 12-38-60z" fill="#176044"/>
+ <path d="M79 132l-5 100h18l18-101z" fill="#314b36"/>
+ <path d="M73 230h25l-5 12H66z" fill="#392f24"/>
+ <path d="M91 103l48 35-7 9-56-27z" fill="#d6a25e"/>
+ <rect x="128" y="126" width="33" height="49" rx="4" fill="#1c2526" transform="rotate(-10 128 126)"/>
+ <rect x="132" y="130" width="25" height="39" rx="2" fill="#b9d7c2" transform="rotate(-10 132 130)"/>
+</g>
+<rect width="1600" height="520" fill="url(#shade)"/>
+</svg>
